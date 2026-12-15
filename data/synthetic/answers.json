@@ -1,0 +1,162 @@
+{
+  "target_00": {
+    "drive": {
+      "drive_db": 25.58
+    },
+    "eq": {
+      "bass_db": -11.4,
+      "mid_db": -5.4,
+      "treble_db": -6.64
+    },
+    "cab": {
+      "cutoff_hz": 7418.83
+    },
+    "reverb": {
+      "mix": 0.24
+    }
+  },
+  "target_01": {
+    "drive": {
+      "drive_db": 35.69
+    },
+    "eq": {
+      "bass_db": -9.91,
+      "mid_db": -1.87,
+      "treble_db": -11.28
+    },
+    "cab": {
+      "cutoff_hz": 4311.83
+    },
+    "reverb": {
+      "mix": 0.18
+    }
+  },
+  "target_02": {
+    "drive": {
+      "drive_db": 1.06
+    },
+    "eq": {
+      "bass_db": -7.23,
+      "mid_db": 3.6,
+      "treble_db": 1.08
+    },
+    "cab": {
+      "cutoff_hz": 4322.64
+    },
+    "reverb": {
+      "mix": 0.21
+    }
+  },
+  "target_03": {
+    "drive": {
+      "drive_db": 32.38
+    },
+    "eq": {
+      "bass_db": -11.84,
+      "mid_db": 7.34,
+      "treble_db": 4.76
+    },
+    "cab": {
+      "cutoff_hz": 5041.5
+    },
+    "reverb": {
+      "mix": 0.05
+    }
+  },
+  "target_04": {
+    "drive": {
+      "drive_db": 38.29
+    },
+    "eq": {
+      "bass_db": -3.92,
+      "mid_db": -9.77,
+      "treble_db": -9.68
+    },
+    "cab": {
+      "cutoff_hz": 8084.97
+    },
+    "reverb": {
+      "mix": 0.21
+    }
+  },
+  "target_05": {
+    "drive": {
+      "drive_db": 32.29
+    },
+    "eq": {
+      "bass_db": 5.51,
+      "mid_db": 0.87,
+      "treble_db": 11.35
+    },
+    "cab": {
+      "cutoff_hz": 5271.21
+    },
+    "reverb": {
+      "mix": 0.19
+    }
+  },
+  "target_06": {
+    "drive": {
+      "drive_db": 33.18
+    },
+    "eq": {
+      "bass_db": 2.84,
+      "mid_db": 8.68,
+      "treble_db": 1.86
+    },
+    "cab": {
+      "cutoff_hz": 7227.43
+    },
+    "reverb": {
+      "mix": 0.02
+    }
+  },
+  "target_07": {
+    "drive": {
+      "drive_db": 9.12
+    },
+    "eq": {
+      "bass_db": -5.05,
+      "mid_db": -10.08,
+      "treble_db": -6.41
+    },
+    "cab": {
+      "cutoff_hz": 3606.01
+    },
+    "reverb": {
+      "mix": 0.1
+    }
+  },
+  "target_08": {
+    "drive": {
+      "drive_db": 25.43
+    },
+    "eq": {
+      "bass_db": -3.24,
+      "mid_db": -3.12,
+      "treble_db": -6.97
+    },
+    "cab": {
+      "cutoff_hz": 4601.87
+    },
+    "reverb": {
+      "mix": 0.33
+    }
+  },
+  "target_09": {
+    "drive": {
+      "drive_db": 25.92
+    },
+    "eq": {
+      "bass_db": 2.62,
+      "mid_db": -7.89,
+      "treble_db": 5.5
+    },
+    "cab": {
+      "cutoff_hz": 3980.41
+    },
+    "reverb": {
+      "mix": 0.13
+    }
+  }
+}
