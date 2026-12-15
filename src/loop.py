@@ -53,7 +53,7 @@ def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
         else:
             recent = history
 
-        result = propose_next_knobs(target_fp, recent)
+        result = propose_next_knobs(target_fp, recent, best)
         knobs = result[0]
 
         if knobs is None or len(knobs) == 0:

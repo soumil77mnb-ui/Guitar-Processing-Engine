@@ -92,7 +92,7 @@ def propose_knobs(clean_fp, target_fp):
     return knobs, reply
 
 
-def build_feedback_prompt(target_summary, history):
+def build_feedback_prompt(target_summary, history, best):
     # Show the LLM what it tried so far and how close each try was
     history_text = ""
     for entry in history:
@@ -102,20 +102,29 @@ def build_feedback_prompt(target_summary, history):
         history_text = history_text + "  score: " + str(round(entry["score"], 2)) + "\n"
         history_text = history_text + "  score breakdown: " + json.dumps(entry["parts"]) + "\n\n"
 
+    best_text = (
+        "Round " + str(best["round"]) + ", score " + str(round(best["score"], 2)) + "\n"
+        "  knobs: " + json.dumps(best["knobs"]) + "\n"
+        "  result measurements: " + json.dumps(best["summary"]) + "\n"
+    )
+
     prompt = (
         "You are an expert guitar tone engineer tuning knobs step by step.\n"
         "Chain: compressor, drive, EQ, cabinet, reverb.\n"
         "Goal: make the result measurements match the TARGET. Lower score = closer (0 is perfect).\n\n"
         "Target measurements:\n" + json.dumps(target_summary) + "\n\n"
-        "How to read them: low/mid/high_db are relative levels of each frequency region. "
-        "Higher brightness = brighter. Higher noisiness = more distortion fuzz. "
-        "Lower squash = more compressed or distorted.\n"
-        "The score breakdown shows which part is still wrong "
-        "(curve = EQ shape, brightness, noisiness = distortion amount, squash = dynamics).\n\n"
-        "Previous attempts:\n" + history_text +
+        "Best attempt so far:\n" + best_text + "\n"
+        "Recent attempts:\n" + history_text +
+        "How each knob moves the measurements:\n"
+        "- If result low_db is higher than target, lower eq.bass_db. If lower, raise it.\n"
+        "- If result mid_db is higher than target, lower eq.mid_db. If lower, raise it.\n"
+        "- If result high_db or brightness is higher than target, lower eq.treble_db or cab.cutoff_hz.\n"
+        "- If result noisiness is lower than target or squash is higher, raise drive.drive_db.\n\n"
+        "Rules:\n"
+        "- Start from the BEST attempt, not the latest one.\n"
+        "- Change only the 1 or 2 knobs that fix the biggest remaining difference.\n"
+        "- Make small changes: at most 5 dB for EQ and drive, 1000 Hz for cutoff, 0.1 for mix.\n\n"
         "Allowed knobs and ranges:\n" + knob_ranges_text() + "\n\n"
-        "Compare the best attempt with the target, decide which knobs to move and in which direction, "
-        "then give your next attempt.\n"
         "Reply with ONLY valid JSON, no explanation, in exactly this shape:\n"
         '{"drive": {"drive_db": 0}, "eq": {"bass_db": 0, "mid_db": 0, "treble_db": 0}, '
         '"cab": {"cutoff_hz": 6000}, "reverb": {"mix": 0.1}}'
@@ -123,8 +132,8 @@ def build_feedback_prompt(target_summary, history):
     return prompt
 
 
-def propose_next_knobs(target_fp, history):
-    prompt = build_feedback_prompt(summarize(target_fp), history)
+def propose_next_knobs(target_fp, history, best):
+    prompt = build_feedback_prompt(summarize(target_fp), history, best)
     reply = ask_llm(prompt)
     knobs = parse_knobs(reply)
     return knobs, reply
