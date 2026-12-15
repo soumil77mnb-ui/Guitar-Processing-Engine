@@ -72,10 +72,10 @@ def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
             rounds_without_improvement = rounds_without_improvement + 1
             print("round", round_number, ": score =", round(entry["score"], 2))
 
-        if rounds_without_improvement >= 3:
+        if rounds_without_improvement >= 3 and round_number >= 5:
             print("No improvement for 3 rounds, stopping early")
             break
-        
+
         # Small pause so the free API rate limit is not hit
         time.sleep(pause_seconds)
 

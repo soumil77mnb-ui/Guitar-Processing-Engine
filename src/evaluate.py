@@ -34,14 +34,21 @@ def evaluate_target(clean, name):
     refine_result = local_search(clean, target_fp, agent_best["knobs"], agent_best["score"], tries=80, seed=1)
     result["hybrid"] = round(float(refine_result[1]), 2)
 
+    # Local search alone from the neutral start, with no LLM (checks if the agent adds value)
+    from loop import START_KNOBS, try_knobs
+    start = try_knobs(clean, START_KNOBS, target_fp, 0)
+    print("\n===", name, "=== local search only (no LLM)")
+    refine_only = local_search(clean, target_fp, START_KNOBS, start["score"], tries=80, seed=1)
+    result["refine_only"] = round(float(refine_only[1]), 2)
+
     return result
 
 
 def print_table(results):
     print("\n\nRESULTS (lower score = closer to target)")
-    print("target       random_50  random_200  agent  hybrid  llm_calls")
+    print("target       random_50  random_200  agent  hybrid  refine_only  llm_calls")
 
-    totals = {"random_50": 0, "random_200": 0, "agent": 0, "hybrid": 0}
+    totals = {"random_50": 0, "random_200": 0, "agent": 0, "hybrid": 0, "refine_only": 0}
 
     for row in results:
         line = row["target"].ljust(13)
@@ -49,6 +56,7 @@ def print_table(results):
         line = line + str(row["random_200"]).ljust(12)
         line = line + str(row["agent"]).ljust(7)
         line = line + str(row["hybrid"]).ljust(8)
+        line = line + str(row["refine_only"]).ljust(13)
         line = line + str(row["llm_calls"])
         print(line)
 
@@ -61,6 +69,7 @@ def print_table(results):
     line = line + str(round(totals["random_200"] / count, 2)).ljust(12)
     line = line + str(round(totals["agent"] / count, 2)).ljust(7)
     line = line + str(round(totals["hybrid"] / count, 2)).ljust(8)
+    line = line + str(round(totals["refine_only"] / count, 2)).ljust(13)
     print(line)
 
 
