@@ -90,3 +90,41 @@ def propose_knobs(clean_fp, target_fp):
     reply = ask_llm(prompt)
     knobs = parse_knobs(reply)
     return knobs, reply
+
+
+def build_feedback_prompt(target_summary, history):
+    # Show the LLM what it tried so far and how close each try was
+    history_text = ""
+    for entry in history:
+        history_text = history_text + "Round " + str(entry["round"]) + ":\n"
+        history_text = history_text + "  knobs: " + json.dumps(entry["knobs"]) + "\n"
+        history_text = history_text + "  result measurements: " + json.dumps(entry["summary"]) + "\n"
+        history_text = history_text + "  score: " + str(round(entry["score"], 2)) + "\n"
+        history_text = history_text + "  score breakdown: " + json.dumps(entry["parts"]) + "\n\n"
+
+    prompt = (
+        "You are an expert guitar tone engineer tuning knobs step by step.\n"
+        "Chain: compressor, drive, EQ, cabinet, reverb.\n"
+        "Goal: make the result measurements match the TARGET. Lower score = closer (0 is perfect).\n\n"
+        "Target measurements:\n" + json.dumps(target_summary) + "\n\n"
+        "How to read them: low/mid/high_db are relative levels of each frequency region. "
+        "Higher brightness = brighter. Higher noisiness = more distortion fuzz. "
+        "Lower squash = more compressed or distorted.\n"
+        "The score breakdown shows which part is still wrong "
+        "(curve = EQ shape, brightness, noisiness = distortion amount, squash = dynamics).\n\n"
+        "Previous attempts:\n" + history_text +
+        "Allowed knobs and ranges:\n" + knob_ranges_text() + "\n\n"
+        "Compare the best attempt with the target, decide which knobs to move and in which direction, "
+        "then give your next attempt.\n"
+        "Reply with ONLY valid JSON, no explanation, in exactly this shape:\n"
+        '{"drive": {"drive_db": 0}, "eq": {"bass_db": 0, "mid_db": 0, "treble_db": 0}, '
+        '"cab": {"cutoff_hz": 6000}, "reverb": {"mix": 0.1}}'
+    )
+    return prompt
+
+
+def propose_next_knobs(target_fp, history):
+    prompt = build_feedback_prompt(summarize(target_fp), history)
+    reply = ask_llm(prompt)
+    knobs = parse_knobs(reply)
+    return knobs, reply
