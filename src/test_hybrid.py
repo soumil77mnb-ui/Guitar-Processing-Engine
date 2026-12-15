@@ -14,7 +14,7 @@ answers = json.loads((DATA_SYNTH / "answers.json").read_text())
 
 # Phase 1: the agent finds the right area (few LLM calls)
 print("Phase 1: agent")
-agent_result = reflection_loop(clean, target_fp, rounds=4)
+agent_result = reflection_loop(clean, target_fp, rounds=8)
 agent_best = agent_result[0]
 history = agent_result[1]
 

@@ -61,6 +61,7 @@ def local_search(clean, target_fp, start_knobs, start_score, tries, seed):
 
     best_knobs = start_knobs
     best_score = start_score
+    misses = 0
 
     for i in range(tries):
         candidate = nudge(best_knobs, rng)
@@ -70,6 +71,14 @@ def local_search(clean, target_fp, start_knobs, start_score, tries, seed):
         if score < best_score:
             best_knobs = candidate
             best_score = float(score)
+            misses = 0
             print("refine try", i, ": new best =", round(best_score, 2))
+        else:
+            misses = misses + 1
+
+        # Stop if 25 tries in a row gave no improvement
+        if misses >= 25:
+            print("No improvement for 25 tries, stopping refine")
+            break
 
     return best_knobs, best_score
