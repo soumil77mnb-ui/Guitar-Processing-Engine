@@ -1,0 +1,44 @@
+{
+  "reference": "patch.wav",
+  "tone_hint": "crunchy, driven rhythm tone",
+  "agent_score": 9.13,
+  "final_score": 8.26,
+  "score_breakdown": {
+    "curve": 6.93,
+    "brightness": 2.53,
+    "noisiness": 0.05,
+    "squash": 0.09
+  },
+  "agent_knobs": {
+    "drive": {
+      "drive_db": 20
+    },
+    "eq": {
+      "bass_db": -10,
+      "mid_db": 8,
+      "treble_db": 10
+    },
+    "cab": {
+      "cutoff_hz": 7000
+    },
+    "reverb": {
+      "mix": 0.1
+    }
+  },
+  "found_knobs": {
+    "drive": {
+      "drive_db": 20.94
+    },
+    "eq": {
+      "bass_db": -7.74,
+      "mid_db": 2.77,
+      "treble_db": 5.63
+    },
+    "cab": {
+      "cutoff_hz": 8013.07
+    },
+    "reverb": {
+      "mix": 0.08
+    }
+  }
+}
