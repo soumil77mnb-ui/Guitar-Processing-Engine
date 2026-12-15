@@ -15,6 +15,7 @@ START_KNOBS = {
 # Only show the LLM the last few rounds, so the prompt stays short
 MEMORY = 5
 
+
 def try_knobs(clean, knobs, target_fp, round_number):
     # Render one attempt and measure how close it is to the target
     audio = render(clean, standard(knobs))
@@ -37,7 +38,7 @@ def try_knobs(clean, knobs, target_fp, round_number):
     return entry
 
 
-def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
+def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2, hint=""):
     history = []
     rounds_without_improvement = 0
 
@@ -54,7 +55,7 @@ def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
         else:
             recent = history
 
-        result = propose_next_knobs(target_fp, recent, best)
+        result = propose_next_knobs(target_fp, recent, best, hint)
         knobs = result[0]
 
         if knobs is None or len(knobs) == 0:
@@ -72,6 +73,7 @@ def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
             rounds_without_improvement = rounds_without_improvement + 1
             print("round", round_number, ": score =", round(entry["score"], 2))
 
+        # Stop early if the agent is stuck, but always give it at least 5 rounds
         if rounds_without_improvement >= 3 and round_number >= 5:
             print("No improvement for 3 rounds, stopping early")
             break
