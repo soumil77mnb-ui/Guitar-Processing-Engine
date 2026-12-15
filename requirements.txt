@@ -1,0 +1,8 @@
+pedalboard
+librosa
+numpy
+soundfile
+matplotlib
+python-dotenv
+google-genai
+ipykernel
