@@ -25,7 +25,7 @@ def summarize(fp):
         "mid_db": round(float(mid_total/8),1),
         "high_db": round(float(high_total/8),1),
         "brightness_hz": round(fp["brightness"]),
-        "noisiness": round(fp["noisiness"],4),
+        "fuzz": round(fp["noisiness"] * 100000, 1),   # scaled so the LLM can see small differences,
         "squash": round(fp["squash"], 2),
     }
 
@@ -50,8 +50,7 @@ def build_prompt(clean_summary, target_summary):
         "Clean guitar measurements:\n" + json.dumps(clean_summary) + "\n\n"
         "Target measurements:\n" + json.dumps(target_summary) + "\n\n"
         "How to read them: low/mid/high_db are relative levels of each frequency region. "
-        "Higher brightness = brighter. Higher noisiness = more distortion fuzz. "
-        "Lower squash = more compressed or distorted.\n\n"
+        "Higher brightness = brighter. Higher fuzz = more distortion. "        "Lower squash = more compressed or distorted.\n\n"
         "Allowed knobs and ranges:\n" + knob_ranges_text() + "\n\n"
         "Reply with ONLY valid JSON, no explanation, in exactly this shape:\n"
         '{"drive": {"drive_db": 0}, "eq": {"bass_db": 0, "mid_db": 0, "treble_db": 0}, '
@@ -119,7 +118,8 @@ def build_feedback_prompt(target_summary, history, best):
         "- If result low_db is higher than target, lower eq.bass_db. If lower, raise it.\n"
         "- If result mid_db is higher than target, lower eq.mid_db. If lower, raise it.\n"
         "- If result high_db or brightness is higher than target, lower eq.treble_db or cab.cutoff_hz.\n"
-        "- If result noisiness is lower than target or squash is higher, raise drive.drive_db.\n\n"
+                "- squash is the strongest sign of drive: if result squash is higher than target, raise drive.drive_db; if lower, reduce it.\n"
+        "- fuzz is a second sign: if result fuzz is lower than target, raise drive.drive_db.\n\n"
         "Rules:\n"
         "- Start from the BEST attempt, not the latest one.\n"
         "- Change only the 1 or 2 knobs that fix the biggest remaining difference.\n"

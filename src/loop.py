@@ -39,6 +39,7 @@ def try_knobs(clean, knobs, target_fp, round_number):
 
 def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
     history = []
+    rounds_without_improvement = 0
 
     # Round 0: the neutral starting point
     first = try_knobs(clean, START_KNOBS, target_fp, 0)
@@ -65,10 +66,16 @@ def reflection_loop(clean, target_fp, rounds=10, pause_seconds=2):
 
         if entry["score"] < best["score"]:
             best = entry
+            rounds_without_improvement = 0
             print("round", round_number, ": score =", round(entry["score"], 2), "(new best)")
         else:
+            rounds_without_improvement = rounds_without_improvement + 1
             print("round", round_number, ": score =", round(entry["score"], 2))
 
+        if rounds_without_improvement >= 3:
+            print("No improvement for 3 rounds, stopping early")
+            break
+        
         # Small pause so the free API rate limit is not hit
         time.sleep(pause_seconds)
 
